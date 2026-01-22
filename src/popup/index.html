@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tab Grouper</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <h2 data-i18n="appTitle" style="margin: 0;">Smart Tab Groups</h2>
+        <div style="display: flex; gap: 5px;">
+            <button id="open-sidepanel-btn" class="icon-btn" title="Open in Side Panel" data-i18n="openSidePanel" style="display: none;">
+                ◫
+            </button>
+            <select id="lang-select" style="width: auto; padding: 2px 6px; font-size: 12px;">
+                <option value="en">English</option>
+                <option value="zh">中文</option>
+            </select>
+        </div>
+    </div>
+    <div style="display: flex; gap: 8px; margin-top: 8px;">
+        <button id="refresh-groups-btn" class="icon-btn" title="Regroup all tabs based on current settings" data-i18n="regroupBtn" style="flex: 1;">
+          🔄 Regroup Now
+        </button>
+        <button id="ungroup-all-btn" class="icon-btn" title="Ungroup all tabs" data-i18n="ungroupAllBtn" style="flex: 1; border-color: var(--danger-color); color: var(--danger-color);">
+          ✕ Ungroup All
+        </button>
+    </div>
+    <div id="ungroup-hint" class="warning-hint" data-i18n="disableUngroupHint" style="display: none;"></div>
+  </header>
+
+  <div class="card">
+    <div class="search-section">
+      <input type="text" id="group-search" placeholder="🔍 Search active groups..." data-i18n-placeholder="searchPlaceholder">
+    </div>
+    <ul id="group-list" class="group-list"></ul>
+  </div>
+
+  <h3 data-i18n="settingsTitle">Settings</h3>
+  <div class="card">
+    <div class="setting-item">
+      <label for="auto-group-toggle" data-i18n="autoGroupLabel">Auto Grouping</label>
+      <label class="toggle-switch">
+        <input type="checkbox" id="auto-group-toggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+    
+    <div class="setting-item">
+      <label for="whitelist-mode-toggle" data-i18n="whitelistModeLabel">Whitelist Mode</label>
+      <label class="toggle-switch">
+        <input type="checkbox" id="whitelist-mode-toggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <p class="hint" style="margin-top: -8px; margin-bottom: 12px;" data-i18n="whitelistHint">Only group specific domains configured below.</p>
+
+    <div class="setting-item">
+      <label for="cross-window-toggle" data-i18n="crossWindowLabel">Merge Across Windows</label>
+      <label class="toggle-switch">
+        <input type="checkbox" id="cross-window-toggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <p class="hint" style="margin-top: -8px; margin-bottom: 12px;" data-i18n="crossWindowHint">Move tabs to existing groups in other windows.</p>
+
+    <div class="setting-item" style="margin-bottom:0;">
+      <label for="global-depth" data-i18n="defaultDepthLabel">Default Depth</label>
+      <select id="global-depth" style="width: 120px;">
+        <option value="0" data-i18n="domainOnly">Domain Only (0)</option>
+        <option value="1" data-i18n="level1">1 Level (/a)</option>
+        <option value="2" data-i18n="level2">2 Levels (/a/b)</option>
+        <option value="3" data-i18n="level3">3 Levels (/a/b/c)</option>
+      </select>
+    </div>
+  </div>
+
+  <h3 data-i18n="domainOverridesTitle">Domain Overrides</h3>
+  <div class="card">
+    <div style="text-align: right; margin-bottom: 8px;">
+        <button id="fill-current-btn" class="text-btn" data-i18n="fillCurrentDomain">📋 Use Current Domain</button>
+    </div>
+    <div class="add-rule-section">
+      <input type="text" id="domain-input" placeholder="e.g. github.com" data-i18n-placeholder="domainPlaceholder">
+      <select id="domain-depth">
+        <option value="0" data-i18n="depth0">Depth 0</option>
+        <option value="1" data-i18n="depth1">Depth 1</option>
+        <option value="2" data-i18n="depth2">Depth 2</option>
+        <option value="3" data-i18n="depth3">Depth 3</option>
+      </select>
+      <button id="add-override-btn" data-i18n="addBtn">+</button>
+    </div>
+    
+    <ul id="override-list" class="override-list">
+      <!-- Override items will go here -->
+    </ul>
+  </div>
+
+  <div id="status-msg"></div>
+  
+  <script type="module" src="main.js"></script>
+</body>
+</html>
